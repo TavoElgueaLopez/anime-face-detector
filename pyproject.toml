@@ -87,3 +87,15 @@ unfixable = [
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.14.1",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.6.17",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.14.1/815b65d5-5794-42a4-885e-9d3c2b7dc4e6/bbea4dbb-4337-43f3-b944-76a3321b1593/anyio-4.14.1-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.6.17/fc7d8ff3-0cbe-4cf5-816b-f2fc83b3b2e5/ad529f62-22d4-4b7c-8057-1517926aa9cb/certifi-2026.6.17-py3-none-any.whl" }
