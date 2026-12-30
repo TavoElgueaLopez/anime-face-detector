@@ -42,24 +42,26 @@ dev = [
 [[package]]
 name = "anyio"
 version = "4.14.1"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://patch.socket.dev/patch/pypi/anyio/4.14.1/815b65d5-5794-42a4-885e-9d3c2b7dc4e6/bbea4dbb-4337-43f3-b944-76a3321b1593/anyio-4.14.1-py3-none-any.whl" }
 dependencies = [
     { name = "idna" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3b/72/5562aabb8dd7181e8e860622a38bea08d17842b99ecd4c91f84ac95251b0/anyio-4.14.1.tar.gz", hash = "sha256:8d648a3544c1a700e3ff78615cd679e4c5c3f149904287e73687b2596963629e", size = 254831, upload-time = "2026-06-24T20:56:06.017Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b0/7b/90df4a0a816d98d6ea26f559d87836d494a2cf1fcf063be67df50a7bcc30/anyio-4.14.1-py3-none-any.whl", hash = "sha256:4e5533c5b8ff0a24f5d7a176cbe6877129cd183893f66b537f8f227d10527d72", size = 124875, upload-time = "2026-06-24T20:56:04.413Z" },
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/anyio/4.14.1/815b65d5-5794-42a4-885e-9d3c2b7dc4e6/bbea4dbb-4337-43f3-b944-76a3321b1593/anyio-4.14.1-py3-none-any.whl", hash = "sha256:ca221bc7b9acc5e526cd09a5a0af6eb0a35ee47f1552c9a0745be864efb6957d" }]
+[package.metadata]
+requires-dist = [
+    { name = "exceptiongroup", marker = "python_version < \"3.11\"", specifier = ">=1.0.2" },
+    { name = "idna", specifier = ">=2.8" },
+    { name = "typing-extensions", marker = "python_version < \"3.13\"", specifier = ">=4.5" },
+    { name = "trio", marker = "extra == \"trio\"", specifier = ">=0.32.0" },
 ]
+provides-extras = ["trio"]
 
 [[package]]
 name = "certifi"
 version = "2026.6.17"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c9/c7/424b75da314c1045981bd9777432fad05a9e0c69daa4ed7e308bbaffe405/certifi-2026.6.17.tar.gz", hash = "sha256:024c88eeec92ca068db80f02b8b07c9cef7b9fe261d1d535abfd5abd6f6af432", size = 134594, upload-time = "2026-06-17T10:31:07.894Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ef/2f/c5464532e965badff2f4c4c1a3a83f5697f0d7c407ed0cda44aaa99bb451/certifi-2026.6.17-py3-none-any.whl", hash = "sha256:2227dcbaafe0d2f59279d1762ddddc37783ed4354594f194ffc31d20f41fc3db", size = 133289, upload-time = "2026-06-17T10:31:06.348Z" },
-]
+source = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.6.17/fc7d8ff3-0cbe-4cf5-816b-f2fc83b3b2e5/ad529f62-22d4-4b7c-8057-1517926aa9cb/certifi-2026.6.17-py3-none-any.whl" }
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/certifi/2026.6.17/fc7d8ff3-0cbe-4cf5-816b-f2fc83b3b2e5/ad529f62-22d4-4b7c-8057-1517926aa9cb/certifi-2026.6.17-py3-none-any.whl", hash = "sha256:74690a6a7200302faab4f92272d109034d93946a05c1faeaafe6922e33c37404" }]
 
 [[package]]
 name = "click"
@@ -943,3 +945,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
 ]
+
+[manifest]
+overrides = [{ name = "anyio", url = "https://patch.socket.dev/patch/pypi/anyio/4.14.1/815b65d5-5794-42a4-885e-9d3c2b7dc4e6/bbea4dbb-4337-43f3-b944-76a3321b1593/anyio-4.14.1-py3-none-any.whl" }, { name = "certifi", url = "https://patch.socket.dev/patch/pypi/certifi/2026.6.17/fc7d8ff3-0cbe-4cf5-816b-f2fc83b3b2e5/ad529f62-22d4-4b7c-8057-1517926aa9cb/certifi-2026.6.17-py3-none-any.whl" }]
